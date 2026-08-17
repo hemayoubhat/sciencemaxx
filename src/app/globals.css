@@ -1,0 +1,297 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffee;
+  color: #800000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+}
+
+a {
+  color: #34345c;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.topbar {
+  background: #ff8000;
+  border-bottom: 4px solid #800000;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.topbar .logo {
+  font-family: Tahoma, Geneva, sans-serif;
+  font-weight: bold;
+  font-size: 20px;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+.topbar .logo span {
+  color: #202020;
+}
+
+.topbar nav a {
+  color: #fff;
+  margin-left: 12px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.boardbar {
+  background: #d6daf0;
+  border-bottom: 1px solid #b7c5d9;
+  padding: 4px 12px;
+  font-size: 11px;
+}
+.boardbar a {
+  margin-right: 8px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px 14px 60px;
+}
+
+.board-title {
+  text-align: center;
+  color: #af0a0f;
+  font-size: 26px;
+  font-family: Tahoma, Geneva, sans-serif;
+  margin: 14px 0 2px;
+}
+.board-subtitle {
+  text-align: center;
+  font-size: 12px;
+  color: #333;
+  margin-bottom: 14px;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.board-card {
+  background: #f0e0d6;
+  border: 1px solid #d9bfb7;
+  padding: 10px;
+  border-radius: 3px;
+}
+.board-card .slug {
+  color: #af0a0f;
+  font-weight: bold;
+  font-size: 15px;
+}
+.board-card .name {
+  font-size: 12px;
+  color: #333;
+}
+.board-card .desc {
+  font-size: 11px;
+  color: #555;
+  margin-top: 4px;
+}
+
+.postform {
+  background: #d6daf0;
+  border: 1px solid #b7c5d9;
+  padding: 10px;
+  margin-bottom: 16px;
+  border-radius: 3px;
+}
+.postform table td {
+  padding: 3px 6px;
+  vertical-align: top;
+  font-size: 12px;
+}
+.postform input[type="text"],
+.postform textarea {
+  width: 100%;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  border: 1px solid #999;
+  padding: 3px;
+}
+.postform textarea {
+  resize: vertical;
+}
+.postform button {
+  background: #f0e0d6;
+  border: 1px solid #800000;
+  padding: 4px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.postform button:hover {
+  background: #e0c8b8;
+}
+
+.thread {
+  background: #f0e0d6;
+  border: 1px solid #d9bfb7;
+  margin-bottom: 14px;
+  padding: 8px 10px;
+  border-radius: 3px;
+}
+.thread.pinned {
+  border-color: #af0a0f;
+  background: #f6e7d8;
+}
+.thread .postmeta {
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.thread .name {
+  color: #117743;
+  font-weight: bold;
+}
+.thread .mod-name {
+  color: #af0a0f;
+}
+.thread .subject {
+  color: #af0a0f;
+  font-weight: bold;
+}
+.thread .time {
+  color: #555;
+}
+.thread .postbody {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.greentext {
+  color: #789922;
+}
+.thread-thumb {
+  max-width: 200px;
+  max-height: 200px;
+  float: left;
+  margin: 0 10px 6px 0;
+  border: 1px solid #999;
+}
+.thread-thumb.reply-thumb {
+  max-width: 120px;
+  max-height: 120px;
+}
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.replies {
+  margin-left: 24px;
+  margin-top: 8px;
+  border-left: 2px solid #d9bfb7;
+  padding-left: 10px;
+}
+.reply {
+  background: #f6f6f6;
+  border: 1px solid #e0e0e0;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border-radius: 2px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-left: 4px;
+  font-weight: bold;
+}
+.badge.mod { background: #af0a0f; color: #fff; }
+.badge.admin { background: #202060; color: #fff; }
+.badge.locked { background: #555; color: #fff; }
+.badge.pinned { background: #ff8000; color: #fff; }
+
+.modbar {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: 8px;
+}
+.modbar button, .modbar a.modbtn {
+  font-size: 10px;
+  background: #eee;
+  border: 1px solid #999;
+  padding: 1px 5px;
+  cursor: pointer;
+  border-radius: 2px;
+  color: #333;
+}
+.modbar button:hover, .modbar a.modbtn:hover {
+  background: #ddd;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+  margin-right: 4px;
+  border: 1px solid #999;
+  border-radius: 2px;
+}
+
+.auth-box {
+  max-width: 320px;
+  margin: 40px auto;
+  background: #d6daf0;
+  border: 1px solid #b7c5d9;
+  padding: 16px;
+  border-radius: 3px;
+}
+.auth-box h2 {
+  margin-top: 0;
+  color: #af0a0f;
+}
+.auth-box label {
+  display: block;
+  font-size: 12px;
+  margin: 8px 0 2px;
+}
+.auth-box input {
+  width: 100%;
+  padding: 5px;
+  font-size: 13px;
+  border: 1px solid #999;
+}
+.auth-box button {
+  margin-top: 12px;
+  width: 100%;
+  background: #ff8000;
+  color: #fff;
+  border: 1px solid #800000;
+  padding: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.error-msg {
+  color: #af0a0f;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #666;
+  margin-top: 30px;
+  padding: 10px;
+  border-top: 1px solid #d9bfb7;
+}

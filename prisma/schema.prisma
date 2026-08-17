@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  role         String   @default("USER")
+  isBanned     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  threads Thread[]
+  posts   Post[]
+}
+
+model Board {
+  id          String   @id @default(cuid())
+  slug        String   @unique // e.g. "bio"
+  name        String   // e.g. "Biology & Medicine"
+  description String
+  createdAt   DateTime @default(now())
+
+  threads Thread[]
+}
+
+model Thread {
+  id        String   @id @default(cuid())
+  subject   String
+  body      String
+  imageUrl  String?
+  name      String   @default("Anonymous")
+  pinned    Boolean  @default(false)
+  locked    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  bumpedAt  DateTime @default(now())
+
+  boardId String
+  board   Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+
+  authorId String?
+  author   User?   @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  posts Post[]
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  body      String
+  imageUrl  String?
+  name      String   @default("Anonymous")
+  replyToNo String? // freeform ">>123" style quote reference, resolved client-side
+  createdAt DateTime @default(now())
+
+  threadId String
+  thread   Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  authorId String?
+  author   User?   @relation(fields: [authorId], references: [id], onDelete: SetNull)
+}
